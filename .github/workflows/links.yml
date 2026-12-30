@@ -26,12 +26,14 @@ jobs:
           persist-credentials: false
       # Some sites block automated checks, so 403 and 429 do not count as broken.
       # The lesson template has placeholder links, so it is left out.
+      # The course website is built from these same files, so it is left out too.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
             --no-progress
             --max-retries 3
             --accept '200..=299,403,429'
+            --exclude '^https://kamlesh-s-organization\.github\.io/'
             --exclude-path 'templates/lesson-template\.md'
             './**/*.md'
           fail: true

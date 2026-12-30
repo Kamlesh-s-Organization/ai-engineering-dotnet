@@ -8,6 +8,8 @@ A free 12 week course to learn AI engineering in C#: RAG, evals, context enginee
 
 **New here? Read [START-HERE.md](START-HERE.md) first.** It shows the whole plan as a mind map and walks you to lesson 1.1.
 
+**Prefer a website?** Read the course at [kamlesh-s-organization.github.io/ai-engineering-dotnet](https://kamlesh-s-organization.github.io/ai-engineering-dotnet/). It updates by itself when a lesson changes.
+
 ## Start your own journey
 
 1. Fork this repo.

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      {% if page.url != "/" %}<p><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>{% endif %}
+      {{ content }}
+      <hr>
+      <p><a href="{{ page.source_url }}">View this page on GitHub</a></p>
+    </div>
+    <script type="module">
+      // Turns mermaid code blocks into diagrams. If this fails, the code stays readable.
+      const blocks = document.querySelectorAll("pre > code.language-mermaid, div.language-mermaid pre");
+      if (blocks.length > 0) {
+        const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs");
+        mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
+        let n = 0;
+        for (const block of blocks) {
+          try {
+            const { svg } = await mermaid.render(`diagram-${n++}`, block.textContent);
+            const figure = document.createElement("div");
+            figure.innerHTML = svg;
+            (block.closest("div.language-mermaid") ?? block.closest("pre")).replaceWith(figure);
+          } catch (error) {
+            console.error("Could not draw a diagram", error);
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
