@@ -51,12 +51,20 @@ mindmap
 3. Write your last LinkedIn post from the post template, about the whole course. Lead with one number from your score table.
 4. Finish the course:
    1. Write a short summary of the whole course in my-journey/notes: what you built and the three things you learned.
-   2. Commit, push and tag.
+   2. Commit your work on the ch07 branch from lesson 7.1 and push it.
 
    ```powershell
    git add .
    git commit -m "Course done: AI engineering with .NET"
    git push
+   ```
+
+   3. On GitHub, open a pull request from **ch07** into **main** in your own repo. Check the changes, then merge it with **Create a merge commit**.
+   4. Update main and tag the end of the course.
+
+   ```powershell
+   git switch main
+   git pull
    git tag ch07-done
    git push origin ch07-done
    ```

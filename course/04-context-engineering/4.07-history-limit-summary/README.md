@@ -97,7 +97,7 @@ flowchart TD
        {
            var found = await SearchAsync(question);
            var response = await _chat.GetResponseAsync(
-               [SystemMessage, UserMessage(question, found)], new ChatOptions { Temperature = 0 });
+               [SystemMessage, UserMessage(question, found)], new ChatOptions { Temperature = 0, MaxOutputTokens = 500 });
            Console.Error.WriteLine($"Prompt tokens: {response.Usage?.InputTokenCount}, answer tokens: {response.Usage?.OutputTokenCount}");
            return (response.Text, found);
        }
@@ -121,7 +121,7 @@ flowchart TD
            string? input = Console.ReadLine();
            if (string.IsNullOrWhiteSpace(input)) break;
    
-           // Search with the last question too, so a follow-up like "and for embeddings?" still finds the right chunks.
+           // Search with the last question too, so a follow-up like "how do I add caching to it?" still finds the right chunks.
            string lastQuestion = history.LastOrDefault(m => m.Role == ChatRole.User)?.Text ?? "";
            var sources = await answerer.SearchAsync($"{lastQuestion} {input}");
    
@@ -130,7 +130,7 @@ flowchart TD
            messages.AddRange(history);
            messages.Add(DocsAnswerer.UserMessage(input, sources));
    
-           var response = await answerer.Chat.GetResponseAsync(messages, new ChatOptions { Temperature = 0 });
+           var response = await answerer.Chat.GetResponseAsync(messages, new ChatOptions { Temperature = 0, MaxOutputTokens = 500 });
            Console.WriteLine($"DocsHelper: {response.Text}");
            Console.Error.WriteLine($"(prompt tokens: {response.Usage?.InputTokenCount}, history messages: {history.Count}, summary: {(summary == "" ? "none" : "yes")})");
    
@@ -143,10 +143,11 @@ flowchart TD
                var old = history.Take(history.Count - keepMessages).ToList();
                var summaryResponse = await answerer.Chat.GetResponseAsync(
                [
-                   new(ChatRole.System, "Summarise this conversation in at most 3 sentences. Keep names, numbers and decisions."),
+                   new(ChatRole.System, "Summarise this conversation in at most 3 sentences. Always keep the user's first question, names, numbers and decisions."),
                    new(ChatRole.User, summary + "\n" + string.Join("\n", old.Select(m => $"{m.Role}: {m.Text}")))
                ]);
                summary = summaryResponse.Text;
+               Console.Error.WriteLine($"(new summary: {summary})");
                history.RemoveRange(0, old.Count);
            }
        }
@@ -160,7 +161,7 @@ flowchart TD
    ```
 
 4. Ask your two follow-up questions from lesson 4.5, then three more questions. After each answer you should see a line such as `(prompt tokens: 900, history messages: 4, summary: none)`. From the fourth turn, `summary` should say **yes**, and history should stay at 6.
-5. Ask "What was my first question?". The answer should come from the summary.
+5. Read the `(new summary: ...)` lines. The first one should mention your first question, even though that message is no longer in the history. Then ask "What was my first question?". phi4-mini often replies "I don't know from these sources", because its instructions say to answer only from the documents. Write in your notes how you would change the instructions to allow this.
 6. In **labs/baseline-ch4.md**, write the prompt tokens on turns 1, 3 and 5, and whether the follow-up questions were answered correctly.
 7. Run the evals once more, to check `ask` still scores the same.
 

@@ -65,7 +65,7 @@ flowchart LR
            storageRootPath: Path.Combine(Path.GetTempPath(), "EvalReports"),
            evaluators: [new CoherenceEvaluator(), new RelevanceEvaluator()],
            chatConfiguration: new ChatConfiguration(
-               new OllamaApiClient(new Uri("http://localhost:11434"), "llama3.2")),
+               new OllamaApiClient(new Uri("http://localhost:11434"), "phi4-mini")),
            enableResponseCaching: true,
            executionName: DateTime.Now.ToString("yyyyMMddTHHmmss"));
 

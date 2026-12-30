@@ -48,7 +48,7 @@ flowchart TD
    2. **Summary of old turns:** when messages fall out of the limit, the model writes a 3-sentence summary, so names and decisions are not lost.
    3. **Search as a tool:** instead of searching before every answer, give the model a `search_docs` tool and let it decide when to search.
 3. For each change, write what you expect to happen to prompt tokens, to scores, and to speed.
-4. Write two follow-up questions you will use to test the chat in lesson 4.7. For example: "Which model is used for function calling?" then "And for embeddings?"
+4. Write two follow-up questions you will use to test the chat in lesson 4.7. For example: "What is IChatClient?" then "How do I add caching to it?"
 
 ## Done when
 

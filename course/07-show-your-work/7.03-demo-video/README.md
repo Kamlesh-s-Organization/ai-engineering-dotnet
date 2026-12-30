@@ -41,7 +41,7 @@ flowchart LR
 2. Run review mode once as practice, so the models are loaded and the first answer is fast.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- review "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- review "What is IChatClient and why is it useful?"
    ```
 
 3. Start recording, follow your script, and stop at 2 minutes.

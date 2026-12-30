@@ -85,7 +85,7 @@ sequenceDiagram
 2. Ask three of your test questions in review mode.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- review "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- review "What is IChatClient and why is it useful?"
    ```
 
    You should see `Drafter:` with an answer, `Checker:` with PASS or FAIL and a reason, then `Result:`.

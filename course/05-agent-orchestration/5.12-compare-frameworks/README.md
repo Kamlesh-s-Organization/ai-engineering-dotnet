@@ -63,12 +63,21 @@ flowchart TD
 4. Finish chapter 5:
    1. Write a short chapter 5 summary in my-journey/notes: what you built and one thing you learned.
    2. Write your chapter 5 LinkedIn post from [templates/my-journey/linkedin/post-template.md](../../../templates/my-journey/linkedin/post-template.md).
-   3. Commit, push and tag the chapter.
+   3. Commit your work on a branch and push it.
 
    ```powershell
+   git switch -c ch05
    git add .
    git commit -m "Chapter 5 done: agent orchestration"
-   git push
+   git push -u origin ch05
+   ```
+
+   4. On GitHub, open a pull request from **ch05** into **main** in your own repo. Check the changes, then merge it with **Create a merge commit**.
+   5. Update main and tag the chapter.
+
+   ```powershell
+   git switch main
+   git pull
    git tag ch05-done
    git push origin ch05-done
    ```

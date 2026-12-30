@@ -60,7 +60,7 @@ flowchart LR
 
 3. Under the table, write 3 sentences: which change helped most, which did not help, and one surprise.
 4. Under **What I would do next**, write 2 ideas, such as a bigger judge model or more test questions.
-5. Commit and push.
+5. Commit and push to the ch07 branch from lesson 7.1.
 
    ```powershell
    git add src\DocsHelper\README.md

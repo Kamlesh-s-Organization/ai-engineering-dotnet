@@ -58,7 +58,7 @@ flowchart TD
    The last line prints a **Count**. You want about 20 to 30 files. You can also add your own public notes as .md files.
 
 2. Open three of the files and check they are plain text you can read.
-3. Write 5 questions in your notes that these documents answer, with the file that holds each answer. For example: "Which model does the Ollama route use for function calling?" You will reuse these in chapter 3.
+3. Write 5 questions in your notes that these documents answer, with the file that holds each answer. For example: "What is IChatClient and why is it useful?" You will reuse these in chapter 3.
 4. Copy the DocsHelper diagram above into your notes, and add one line under each box saying what it does.
 5. Commit the documents.
 

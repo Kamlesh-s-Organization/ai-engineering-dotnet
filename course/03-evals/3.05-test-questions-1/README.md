@@ -54,9 +54,9 @@ mindmap
    ```json
    [
      {
-       "question": "Which model does the Ollama route use for function calling?",
-       "expected": "llama3.2",
-       "source": "02-GenerativeAITechniques-03-function-calling.md"
+       "question": "What is IChatClient and why is it useful?",
+       "expected": "One interface for talking to any AI provider, so you can switch models without changing your code",
+       "source": "02-GenerativeAITechniques-01-text-completions-chat.md"
      }
    ]
    ```

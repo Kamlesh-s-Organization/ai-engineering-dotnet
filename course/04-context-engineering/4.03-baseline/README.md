@@ -45,7 +45,7 @@ flowchart LR
 2. Ask three of your test questions and write down the prompt tokens for each.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- ask "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- ask "What is IChatClient and why is it useful?"
    ```
 
    You should see a line such as `Prompt tokens: 700, answer tokens: 40` before the answer.

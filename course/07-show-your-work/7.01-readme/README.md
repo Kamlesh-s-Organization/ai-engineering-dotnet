@@ -57,12 +57,13 @@ flowchart TD
 4. Under **Run it**, list the commands to install the models, ingest and ask, in PowerShell code blocks.
 5. Under **Modes**, make a table of ask, chat, ask-tool, agent and review, with one line each.
 6. Leave **What I measured** empty. You fill it in lesson 7.2.
-7. Commit, push, and open the README on GitHub. Check the diagram draws as a picture.
+7. Commit on a branch for this chapter, push, and open the README on GitHub. Pick the **ch07** branch there to see it. Check the diagram draws as a picture.
 
    ```powershell
+   git switch -c ch07
    git add src\DocsHelper\README.md
    git commit -m "DocsHelper README"
-   git push
+   git push -u origin ch07
    ```
 
 ## Done when

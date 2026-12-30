@@ -32,7 +32,7 @@ flowchart TD
     end
     subgraph Tests [src/DocsHelper.Evals]
         T[DocsHelperEvals.cs<br/>one test per question] --> DA
-        T --> J[llama3.2 judge<br/>Groundedness, Relevance]
+        T --> J[phi4-mini judge<br/>Groundedness, Relevance]
     end
     Q[data/evals/questions.json] --> T
     DB[(data/docshelper.db)] --> DA
@@ -81,7 +81,7 @@ flowchart TD
            {
                found.Add(match.Record);
            }
-           var response = await _chat.GetResponseAsync(BuildMessages(question, found), new ChatOptions { Temperature = 0 });
+           var response = await _chat.GetResponseAsync(BuildMessages(question, found), new ChatOptions { Temperature = 0, MaxOutputTokens = 500 });
            return (response.Text, found);
        }
    
@@ -167,7 +167,7 @@ flowchart TD
 3. Check the app still works.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- ask "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- ask "What is IChatClient and why is it useful?"
    ```
 
 4. Create the test project and add the packages and a reference to DocsHelper.
@@ -188,10 +188,13 @@ flowchart TD
    using Microsoft.Extensions.AI.Evaluation.Quality;
    using OllamaSharp;
    using System.Text.Json;
+   using System.Text.RegularExpressions;
    
    namespace DocsHelper.Evals;
    
+   // One question at a time. In parallel, they all wait for the same local model and time out.
    [TestClass]
+   [DoNotParallelize]
    public sealed class DocsHelperEvals
    {
        // The test runs from src/DocsHelper.Evals/bin/Debug/netX.0, five folders below the repo root.
@@ -213,27 +216,54 @@ flowchart TD
        {
            var (answer, sources) = await new DocsAnswerer(Database).AskAsync(question);
    
-           var judge = new ChatConfiguration(new OllamaApiClient(new Uri("http://localhost:11434"), "llama3.2"));
+           // No source means the documents can't answer it. The right answer is "I don't know", so there is nothing to judge.
+           if (string.IsNullOrEmpty(expectedSource))
+           {
+               bool saidUnknown = answer.Replace('\u2019', '\'').Contains("I don't know", StringComparison.OrdinalIgnoreCase);
+               Console.WriteLine($"SCORE | not in the documents | said I don't know {saidUnknown} | {question}");
+               Assert.IsTrue(saidUnknown, $"Expected \"I don't know\", got: {answer}");
+               return;
+           }
+   
+           var judge = new ChatConfiguration(new JudgeTagFixer(new OllamaApiClient(new Uri("http://localhost:11434"), "phi4-mini")));
            var messages = new List<ChatMessage> { new(ChatRole.User, question) };
            var response = new ChatResponse(new ChatMessage(ChatRole.Assistant, answer));
            string context = string.Join("\n\n", sources.Select(s => s.Text));
-   
+
            EvaluationResult grounded = await new GroundednessEvaluator().EvaluateAsync(
                messages, response, judge, [new GroundednessEvaluatorContext(context)]);
            EvaluationResult relevant = await new RelevanceEvaluator().EvaluateAsync(messages, response, judge);
    
-           double g = grounded.Get<NumericMetric>(GroundednessEvaluator.GroundednessMetricName).Value ?? 0;
-           double r = relevant.Get<NumericMetric>(RelevanceEvaluator.RelevanceMetricName).Value ?? 0;
-           bool fileFound = string.IsNullOrEmpty(expectedSource) ||
-               expectedSource.Split(',').Any(f => sources.Any(s => s.Source == f.Trim()));
+           double? g = grounded.Get<NumericMetric>(GroundednessEvaluator.GroundednessMetricName).Value;
+           double? r = relevant.Get<NumericMetric>(RelevanceEvaluator.RelevanceMetricName).Value;
+           bool fileFound = expectedSource.Split(',').Any(f => sources.Any(s => s.Source == f.Trim()));
    
-           Console.WriteLine($"SCORE | groundedness {g} | relevance {r} | file found {fileFound} | {question}");
+           Console.WriteLine($"SCORE | groundedness {Show(g)} | relevance {Show(r)} | file found {fileFound} | {question}");
+           if (g is null || r is null) Assert.Inconclusive("The judge gave no score. Run this question again.");
            Assert.IsTrue(g >= 3, $"Groundedness {g} is below 3");
            Assert.IsTrue(r >= 3, $"Relevance {r} is below 3");
        }
+   
+       private static string Show(double? score) => score?.ToString() ?? "no score";
    }
    
    public sealed record EvalQuestion(string Question, string Expected, string Source);
+   
+   // The library asks the judge for <S0>thoughts</S0><S1>reason</S1><S2>score</S2>. A small model often gets the
+   // tags wrong, such as </S2>3, and the score is lost. This rebuilds the tags and keeps the judge's own score.
+   public sealed class JudgeTagFixer(IChatClient inner) : DelegatingChatClient(inner)
+   {
+       public override async Task<ChatResponse> GetResponseAsync(
+           IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
+       {
+           ChatResponse reply = await base.GetResponseAsync(messages, options, cancellationToken);
+           Match score = Regex.Match(reply.Text, @"S2>\s*([1-5])\b");
+           if (!score.Success) return reply;
+           string reason = Regex.Replace(reply.Text[..score.Index], @"</?S?\d?>?", " ").Trim();
+           return new ChatResponse(new ChatMessage(ChatRole.Assistant,
+               $"<S0>{reason}</S0><S1>{reason}</S1><S2>{score.Groups[1].Value}</S2>"));
+       }
+   }
    ```
 
 6. Run all 20 tests and save the output.
@@ -245,7 +275,7 @@ flowchart TD
 
    You should see 20 `SCORE` lines and a summary such as `Passed: 15, Failed: 5`. Some failures are normal. They show you where to improve.
 
-7. Write in your notes: how many passed, the average groundedness and relevance, and how many times the right file was found. This is your **baseline**.
+7. Write in your notes: how many passed, the average groundedness and relevance, how many times the right file was found, and how many of the questions your documents can't answer got "I don't know". Leave "no score" lines and those unanswerable questions out of the averages. This is your **baseline**.
 8. Commit.
 
    ```powershell
@@ -264,6 +294,8 @@ flowchart TD
 - **Could not find data/evals/questions.json:** the test works out the repo root from its bin folder, five folders up. If your target framework folder is deeper, change the number of `".."` parts.
 - **GroundednessEvaluatorContext is not found:** compare with the [libraries page](https://learn.microsoft.com/en-us/dotnet/ai/evaluation/libraries) and the [quickstart](https://learn.microsoft.com/en-us/dotnet/ai/evaluation/evaluate-ai-response). The names come from the current Microsoft docs, so check them there if your package version is different.
 - **DynamicData shows no tests:** check questions.json is valid with the command from lesson 3.5.
+- **Some tests are skipped with "no score":** the judge replied in a format that even JudgeTagFixer can't read. That is not a score of 0. Leave it out of the averages, or run the tests again.
+- **TaskCanceledException or a timeout:** the tests ran in parallel and waited too long for Ollama. Check the class has `[DoNotParallelize]`.
 - **It takes a long time:** 20 questions with 3 model calls each takes several minutes on a laptop.
 
 ## Resources

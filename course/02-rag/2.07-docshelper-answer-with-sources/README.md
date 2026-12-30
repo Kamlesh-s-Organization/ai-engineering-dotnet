@@ -82,7 +82,7 @@ sequenceDiagram
 2. Ask your first question from lesson 2.4.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- ask "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- ask "What is IChatClient and why is it useful?"
    ```
 
    You should see three `Found:` lines with file names and scores, then a short answer with a source key in square brackets.
@@ -92,12 +92,21 @@ sequenceDiagram
 5. Finish chapter 2:
    1. Write a short chapter 2 summary in my-journey/notes: what you built and one thing you learned.
    2. Write your chapter 2 LinkedIn post from [templates/my-journey/linkedin/post-template.md](../../../templates/my-journey/linkedin/post-template.md).
-   3. Commit, push and tag the chapter.
+   3. Commit your work on a branch and push it.
 
    ```powershell
+   git switch -c ch02
    git add .
    git commit -m "Chapter 2 done: RAG"
-   git push
+   git push -u origin ch02
+   ```
+
+   4. On GitHub, open a pull request from **ch02** into **main** in your own repo. Check the changes, then merge it with **Create a merge commit**.
+   5. Update main and tag the chapter.
+
+   ```powershell
+   git switch main
+   git pull
    git tag ch02-done
    git push origin ch02-done
    ```

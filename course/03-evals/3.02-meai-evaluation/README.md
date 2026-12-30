@@ -56,7 +56,7 @@ sequenceDiagram
    | Coherence | CoherenceEvaluator | |
 
 3. Pick the two checks you will use in lesson 3.7. This course uses **Groundedness**, because DocsHelper must answer only from the documents, and **Relevance**, because it must answer the question that was asked.
-4. Write one sentence on why a small local judge model, such as llama3.2, gives rougher scores than a large cloud model, and why that is still useful for comparing two versions of your app.
+4. Write one sentence on why a small local judge model, such as phi4-mini, gives rougher scores than a large cloud model, and why that is still useful for comparing two versions of your app.
 
 ## Done when
 

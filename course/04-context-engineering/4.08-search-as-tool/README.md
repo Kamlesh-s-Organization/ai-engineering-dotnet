@@ -101,7 +101,7 @@ flowchart TD
 3. Try three questions, including one the documents can't answer.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- ask-tool "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- ask-tool "What is IChatClient and why is it useful?"
    ```
 
    You should see `search_docs called with: ...` once or more, then `Found:` lines and an answer with a source key.
@@ -128,12 +128,21 @@ flowchart TD
 7. Finish chapter 4:
    1. Write a short chapter 4 summary in my-journey/notes: what you built and one thing you learned.
    2. Write your chapter 4 LinkedIn post from [templates/my-journey/linkedin/post-template.md](../../../templates/my-journey/linkedin/post-template.md).
-   3. Commit, push and tag the chapter.
+   3. Commit your work on a branch and push it.
 
    ```powershell
+   git switch -c ch04
    git add .
    git commit -m "Chapter 4 done: context engineering"
-   git push
+   git push -u origin ch04
+   ```
+
+   4. On GitHub, open a pull request from **ch04** into **main** in your own repo. Check the changes, then merge it with **Create a merge commit**.
+   5. Update main and tag the chapter.
+
+   ```powershell
+   git switch main
+   git pull
    git tag ch04-done
    git push origin ch04-done
    ```

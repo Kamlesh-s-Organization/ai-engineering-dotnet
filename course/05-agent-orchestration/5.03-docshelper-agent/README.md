@@ -97,7 +97,7 @@ sequenceDiagram
 5. Ask three of your test questions.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- agent "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- agent "What is IChatClient and why is it useful?"
    ```
 
    You should see `search_docs called with: ...` and an answer with a source key.

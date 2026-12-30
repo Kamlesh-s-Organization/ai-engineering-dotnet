@@ -75,7 +75,7 @@ This lesson asks the person in the console, which is the simplest approval. In a
 3. Run review mode, and answer **y** when asked.
 
    ```powershell
-   dotnet run --project src\DocsHelper -- review "Which model does the Ollama route use for function calling?"
+   dotnet run --project src\DocsHelper -- review "What is IChatClient and why is it useful?"
    ```
 
    You should see `Saved to answers\...md`. Open the file and check it has the question, the answer and the checker's verdict.
