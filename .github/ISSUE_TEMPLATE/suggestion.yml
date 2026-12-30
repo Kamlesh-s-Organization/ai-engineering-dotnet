@@ -1,0 +1,16 @@
+name: Suggestion
+description: Suggest an improvement or a new topic
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How would it help learners?
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or stuck on a lesson
+    url: https://github.com/Kamlesh-s-Organization/ai-engineering-dotnet/discussions
+    about: Ask in Discussions, where other learners can help too.
+  - name: Security problem
+    url: https://github.com/Kamlesh-s-Organization/ai-engineering-dotnet/security/policy
+    about: Please report it privately, not in an issue.

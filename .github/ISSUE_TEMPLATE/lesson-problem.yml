@@ -1,0 +1,28 @@
+name: Problem in a lesson
+description: A step fails, a link is broken, or something is wrong or unclear
+labels: [bug]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson number
+      placeholder: "2.6"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Name the step, what you expected and what you got. Paste the full error if there is one, without any secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Only needed if a command or code failed.
+      placeholder: |
+        Operating system:
+        .NET version (dotnet --version):
+        Ollama version (ollama --version):
+        Model:
