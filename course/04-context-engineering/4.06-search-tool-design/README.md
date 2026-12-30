@@ -32,7 +32,7 @@ sequenceDiagram
     D->>T: Run the search
     T-->>D: 3 chunks with keys
     D->>M: Here are the results
-    M-->>D: Answer with [file.md#2]
+    M-->>D: Answer with [file.md#35;2]
 ```
 
 ## Before you start

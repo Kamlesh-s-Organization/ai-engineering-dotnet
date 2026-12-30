@@ -34,7 +34,7 @@ sequenceDiagram
     AG->>T: SearchDocs("...")
     T-->>AG: Chunks with keys
     AG->>M: Tool result
-    M-->>AG: Answer [file.md#1]
+    M-->>AG: Answer [file.md#35;1]
     AG-->>You: reply.Text
 ```
 

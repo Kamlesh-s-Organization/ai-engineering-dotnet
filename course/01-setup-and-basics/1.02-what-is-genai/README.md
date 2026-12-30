@@ -28,7 +28,7 @@ Why the model remembers: your app sends the whole conversation every time, not o
 ```mermaid
 sequenceDiagram
     participant You
-    participant App as Your C# app
+    participant App as Your C#35; app
     participant M as phi4-mini
     You->>App: My project is called Atlas
     App->>M: [message 1]

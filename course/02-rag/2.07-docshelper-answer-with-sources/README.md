@@ -34,7 +34,7 @@ sequenceDiagram
     D->>DB: SearchAsync top 3
     DB-->>D: 3 chunks with file names
     D->>M: Answer only from these chunks, cite the file
-    M-->>D: Answer [file.md#2]
+    M-->>D: Answer [file.md#35;2]
     D-->>You: Answer and sources
 ```
 

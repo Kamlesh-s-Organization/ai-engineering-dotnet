@@ -27,7 +27,7 @@ How function calling works:
 
 ```mermaid
 sequenceDiagram
-    participant App as Your C# app
+    participant App as Your C#35; app
     participant M as llama3.2
     participant F as GetWeather function
     App->>M: What is the weather in Paris? (tools: GetWeather)
