@@ -1,0 +1,10 @@
+title: AI engineering with .NET
+description: A free 12 week course to learn AI engineering in C#
+url: https://kamlesh-s-organization.github.io
+baseurl: /ai-engineering-dotnet
+theme: jekyll-theme-primer
+
+# GitHub's own Markdown rules, so pages look the same here as in the repo.
+markdown: CommonMarkGhPages
+commonmark:
+  extensions: [strikethrough, autolink, table, tasklist]
